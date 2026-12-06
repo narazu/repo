@@ -1,0 +1,60 @@
+name: Bug report
+description: Something in Narazu doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please search the [issues](https://github.com/narazu/repo/issues) and [discussions](https://github.com/narazu/repo/discussions), closed ones too, before you file. If a report matches yours, add a reaction instead of a comment.
+
+        Security problems go through the repository's Security tab ("Report a vulnerability"), never here. Remove tokens, API keys and secrets from anything you paste.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: Steps, the workflow file or a minimal repository. Without a way to reproduce it, a bug is hard to fix.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Narazu version
+      description: The action reference you use (a tag or a commit).
+    validations:
+      required: true
+  - type: input
+    id: action
+    attributes:
+      label: Which action
+      description: The Narazu action that failed, and the release stage it was on.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: The runner (GitHub-hosted or self-hosted, and its OS), how Linear is set up, and anything unusual about the repository.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: The workflow run's log for the failing step (re-run with debug logging if you can). Trim it to the relevant part.
+      render: shell
+  - type: checkboxes
+    id: ai
+    attributes:
+      label: AI assistance
+      options:
+        - label: I used no AI tool to write this report, or I reviewed and edited what it wrote and say which tool below.
+          required: true
+  - type: input
+    id: ai-tool
+    attributes:
+      label: AI tool, if you used one

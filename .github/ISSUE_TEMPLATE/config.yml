@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Feature request or idea
+    url: https://github.com/narazu/repo/discussions/new?category=ideas
+    about: Ideas start as a discussion. A maintainer opens an issue once the work is well understood.
+  - name: Question
+    url: https://github.com/narazu/repo/discussions/new?category=q-a
+    about: How do I...? Why does Narazu...? Ask in Q&A. If something is broken, file a bug report instead.
+  - name: Documentation
+    url: https://github.com/narazu/documentation/issues/new/choose
+    about: A mistake or gap in the documentation goes to the documentation repository.
