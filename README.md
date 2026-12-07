@@ -6,8 +6,8 @@
 
 <p align="center">
   <strong>Release in stages. Promote when it's ready.</strong><br>
-  A release action for software: separate GitHub Actions that move a release through stages with
-  Linear, and keep a mutable "tip" release on the latest build.
+  A release action for software: separate GitHub Actions that record each deployment of a release,
+  track its stages in Linear, and tag it when it's promoted.
 </p>
 
 <p align="center">
@@ -28,9 +28,12 @@ Using Narazu (the actions, their inputs and outputs, setting up Linear) will be 
 
 ## How it fits together
 
-- **One script, separate actions.** The release logic is a single script, split into actions that each do one step.
-- **Stages.** A release moves through stages, and each stage is tracked in Linear.
-- **The tip release.** A mutable release, updated in place on every build, so the latest build always has a home.
+- **One script, separate actions.** The release logic is a single script, split into actions that each do one step. Narazu records deployments; it doesn't make them.
+- **Stages.** A release is deployed to environments, can be roadblocked, and is promoted when it's ready. Its stage is kept in a ledger, such as Linear.
+- **The tip.** Each origin (`main`, say) has at most one unpromoted release, which every new deployment from it updates.
+- **Promotion.** Promoting a release tags it and publishes it to the other backends, such as GitHub Releases.
+
+The [glossary](https://github.com/narazu/documentation/blob/main/GLOSSARY.md) defines these terms.
 
 ## Development
 
